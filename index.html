@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Sales Order Form</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="page-shell">
+      <section class="form-card" aria-labelledby="form-title">
+        <header class="top-band">
+          <div>
+            <strong>SERVICEIT+ INC.</strong>
+            <p>UNIT 2B-1 ARO CENTER BLDG.<br />BUENDIA AVE. CORNER TAFT<br />1771 MUNTINLUPA CITY</p>
+          </div>
+          <div class="brand">
+            <div class="brand-mark">S<span>+</span></div>
+            <strong>SALES ORDER FORM</strong>
+          </div>
+        </header>
+
+        <div class="search-row">
+          <label for="searchSof">Search SOF Number:</label>
+          <input id="searchSof" type="search" placeholder="SOF20260001" />
+          <button id="searchBtn" type="button" class="icon-button" title="Search">🔍</button>
+          <span id="recordStatus" class="status-pill">Draft</span>
+        </div>
+
+        <form id="salesOrderForm" novalidate>
+          <div class="grid-two">
+            <section class="panel">
+              <h2>Customer Details</h2>
+              <label>Company Name <input data-field="companyName" class="uppercase" required /></label>
+              <label>Address <textarea data-field="address" class="uppercase" rows="3" required></textarea></label>
+              <label>TIN <input data-field="tin" required /></label>
+            </section>
+
+            <section class="panel">
+              <h2>SOF Details</h2>
+              <label>SOF Number <input data-field="sofNo" readonly required /></label>
+              <label>Date <input data-field="sofDate" type="date" required /></label>
+              <label>Account Manager <input data-field="accountManager" class="uppercase" required /></label>
+              <label>Pre-Sales <input data-field="preSales" class="uppercase" required /></label>
+            </section>
+          </div>
+
+          <div class="grid-two">
+            <section class="panel">
+              <h2>Order Details</h2>
+              <label>PO Number <input data-field="poNumber" required /></label>
+              <label>PO Date <input data-field="poDate" type="date" required /></label>
+              <label>Currency
+                <select data-field="currency" required>
+                  <option value="PHP">PHP</option>
+                  <option value="USD">USD</option>
+                </select>
+              </label>
+            </section>
+
+            <section class="panel">
+              <h2>Sales Details</h2>
+              <label>Sales Type
+                <select data-field="salesType" required>
+                  <option value="">Select type</option>
+                  <option>NEW</option>
+                  <option>RENEWAL</option>
+                  <option>EXPANSION</option>
+                </select>
+              </label>
+              <label>Tax Type
+                <select data-field="taxType" required>
+                  <option>VAT</option>
+                  <option>NON-VAT</option>
+                  <option>ZERO-RATED</option>
+                </select>
+              </label>
+              <label>Payment Terms <input data-field="paymentTerms" value="15 DAYS" required /></label>
+              <label>Others <input data-field="salesOthers" class="uppercase" /></label>
+            </section>
+          </div>
+
+          <section class="products-panel">
+            <table>
+              <thead>
+                <tr>
+                  <th>Product Type</th>
+                  <th>Product Name</th>
+                  <th>Description</th>
+                  <th>Product Code</th>
+                  <th>Qty</th>
+                  <th>Unit Price</th>
+                  <th>Total Price</th>
+                </tr>
+              </thead>
+              <tbody id="productRows"></tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="5"></td>
+                  <th>Subtotal</th>
+                  <td id="subtotal">0.00</td>
+                </tr>
+                <tr>
+                  <td colspan="5"></td>
+                  <th>VAT 12%</th>
+                  <td id="vat">0.00</td>
+                </tr>
+                <tr>
+                  <td colspan="5"></td>
+                  <th>Grand Total</th>
+                  <td id="grandTotal">0.00</td>
+                </tr>
+              </tfoot>
+            </table>
+          </section>
+
+          <section class="panel">
+            <h2>Contact Details</h2>
+            <div class="grid-two">
+              <label>End User Name <input data-field="endUserName" class="uppercase" required /></label>
+              <label>Billing Name <input data-field="billingName" class="uppercase" required /></label>
+              <label>End User Email <input data-field="endUserEmail" type="email" required /></label>
+              <label>Billing Email <input data-field="billingEmail" type="email" required /></label>
+              <label>End User Contact <input data-field="endUserContact" required /></label>
+              <label>Billing Contact <input data-field="billingContact" required /></label>
+            </div>
+          </section>
+
+          <section class="panel">
+            <h2>Attachment</h2>
+            <div class="grid-two">
+              <label>Purchase Order (PO) <input data-field="purchaseOrderUrl" type="url" placeholder="https://drive.google.com/..." /></label>
+              <label>Contract / Proposal <input data-field="contractUrl" type="url" placeholder="https://drive.google.com/..." /></label>
+              <label>BOM & SOW <input data-field="bomSowUrl" type="url" placeholder="https://drive.google.com/..." /></label>
+              <label>BIR Form 2303 <input data-field="birUrl" type="url" placeholder="https://drive.google.com/..." /></label>
+              <label class="span-two">Remarks <textarea data-field="remarks" rows="3"></textarea></label>
+            </div>
+          </section>
+        </form>
+      </section>
+
+      <aside class="actions-panel" aria-label="Form actions">
+        <button id="newBtn" type="button">➕ New</button>
+        <button id="saveBtn" type="button">💾 Save</button>
+        <button id="editBtn" type="button">✎ Edit</button>
+        <button id="submitBtn" type="button">📨 Submit</button>
+        <button id="deleteBtn" type="button" class="danger">🗑 Delete</button>
+        <button id="exportBtn" type="button" class="secondary">Export JSON</button>
+      </aside>
+    </main>
+
+    <dialog id="messageDialog">
+      <h2 id="dialogTitle">Notice</h2>
+      <p id="dialogMessage"></p>
+      <menu>
+        <button id="dialogClose" type="button">OK</button>
+      </menu>
+    </dialog>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>
